@@ -8,10 +8,33 @@ namespace Assets.Scripts
         [SerializeField] private ClickHandler clickHandler;
         public List<TrunkBehavior> spawnedTrunks = new List<TrunkBehavior>();
 
+        private int trunksItterator;
+
+        private void OnEnable()
+        {
+            clickHandler.OnLeft += IncreaseTrunksItterator;
+            clickHandler.OnRight += IncreaseTrunksItterator;
+        }
+        private void OnDisable()
+        {
+            clickHandler.OnLeft -= IncreaseTrunksItterator;
+            clickHandler.OnRight -= IncreaseTrunksItterator;
+        }
         public void SubscribeTrunks()
         {
-            clickHandler.OnLeft += spawnedTrunks[0].LeftBehavior;
-            clickHandler.OnRight += spawnedTrunks[0].RightBehavior;
-        }   
+            clickHandler.OnLeft += spawnedTrunks[trunksItterator].LeftBehavior;
+            clickHandler.OnRight += spawnedTrunks[trunksItterator].RightBehavior;
+        } 
+        private void UnsubsribeTrunks()
+        {
+            clickHandler.OnLeft -= spawnedTrunks[trunksItterator].LeftBehavior;
+            clickHandler.OnRight -= spawnedTrunks[trunksItterator].RightBehavior;
+        }
+        public void IncreaseTrunksItterator()
+        {
+            UnsubsribeTrunks();
+            trunksItterator++;
+            SubscribeTrunks();
+        }
     }
 }
