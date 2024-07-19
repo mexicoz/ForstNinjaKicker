@@ -7,6 +7,7 @@ namespace Assets.Scripts
     public class Game : MonoBehaviour
     {
         [SerializeField] private ClickHandler clickHandler;
+        [SerializeField] private CharacterBehavior characterBehavior;
         public List<TrunkBehavior> spawnedTrunks = new List<TrunkBehavior>();
         public Action OnInstanceNextTrunk;
 
@@ -15,12 +16,16 @@ namespace Assets.Scripts
         private void OnEnable()
         {
             clickHandler.OnLeft += IncreaseTrunksItterator;
+            clickHandler.OnLeft += LeftBehavior;
             clickHandler.OnRight += IncreaseTrunksItterator;
+            clickHandler.OnRight += RightBehavior;
         }
         private void OnDisable()
         {
             clickHandler.OnLeft -= IncreaseTrunksItterator;
+            clickHandler.OnLeft -= LeftBehavior;
             clickHandler.OnRight -= IncreaseTrunksItterator;
+            clickHandler.OnRight -= RightBehavior;
         }
         public void SubscribeTrunks()
         {
@@ -40,7 +45,15 @@ namespace Assets.Scripts
             trunksItterator++;
             SubscribeTrunks();
             OnInstanceNextTrunk?.Invoke();
-        }   
+        } 
+        private void RightBehavior()
+        {
+            characterBehavior.SetPlayerPosition(true);
+        }
+        private void LeftBehavior()
+        {
+            characterBehavior.SetPlayerPosition(false);
+        }
         public void OffsetTrunks()
         {
             foreach (var item in spawnedTrunks)
