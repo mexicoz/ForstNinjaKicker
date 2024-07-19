@@ -32,9 +32,18 @@ namespace Assets.Scripts
         }
         public void IncreaseTrunksItterator()
         {
+            spawnedTrunks[trunksItterator].isForced = true;
+            OffsetTrunks();
             UnsubsribeTrunks();
             trunksItterator++;
             SubscribeTrunks();
+        }   
+        public void OffsetTrunks()
+        {
+            foreach (var item in spawnedTrunks)
+            {
+                item.SetNewPosition();
+            }
         }
     }
 }
