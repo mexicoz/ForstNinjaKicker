@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Assets.Scripts
@@ -7,6 +8,7 @@ namespace Assets.Scripts
     {
         [SerializeField] private ClickHandler clickHandler;
         public List<TrunkBehavior> spawnedTrunks = new List<TrunkBehavior>();
+        public Action OnInstanceNextTrunk;
 
         private int trunksItterator;
 
@@ -37,6 +39,7 @@ namespace Assets.Scripts
             UnsubsribeTrunks();
             trunksItterator++;
             SubscribeTrunks();
+            OnInstanceNextTrunk?.Invoke();
         }   
         public void OffsetTrunks()
         {

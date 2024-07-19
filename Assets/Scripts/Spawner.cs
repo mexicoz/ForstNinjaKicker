@@ -16,6 +16,8 @@ public class Spawner : MonoBehaviour
         nextPos = startPos;
 
         InstantiateTrunks();
+
+        game.OnInstanceNextTrunk += InstantiateOneTrunk;
     }
     private void InstantiateTrunks()
     {
@@ -26,5 +28,12 @@ public class Spawner : MonoBehaviour
             game.spawnedTrunks.Add(instance.GetComponent<TrunkBehavior>());
         }
         game.SubscribeTrunks();
-    }    
+        nextPos.position -= new Vector3(0, offset, 0);
+    }  
+    public void InstantiateOneTrunk()
+    {
+        var instance = Instantiate(trunks[Random.Range(0, trunks.Count)], nextPos.position, Quaternion.identity);
+        game.spawnedTrunks.Add(instance.GetComponent<TrunkBehavior>());
+        game.SubscribeTrunks();
+    }
 }
