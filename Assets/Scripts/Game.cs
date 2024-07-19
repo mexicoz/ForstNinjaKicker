@@ -15,16 +15,12 @@ namespace Assets.Scripts
 
         private void OnEnable()
         {
-            clickHandler.OnLeft += IncreaseTrunksItterator;
             clickHandler.OnLeft += LeftBehavior;
-            clickHandler.OnRight += IncreaseTrunksItterator;
             clickHandler.OnRight += RightBehavior;
         }
         private void OnDisable()
         {
-            clickHandler.OnLeft -= IncreaseTrunksItterator;
             clickHandler.OnLeft -= LeftBehavior;
-            clickHandler.OnRight -= IncreaseTrunksItterator;
             clickHandler.OnRight -= RightBehavior;
         }
         public void SubscribeTrunks()
@@ -49,10 +45,12 @@ namespace Assets.Scripts
         private void RightBehavior()
         {
             characterBehavior.SetPlayerPosition(true);
+            IncreaseTrunksItterator();
         }
         private void LeftBehavior()
         {
             characterBehavior.SetPlayerPosition(false);
+            IncreaseTrunksItterator();
         }
         public void OffsetTrunks()
         {

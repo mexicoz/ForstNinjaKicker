@@ -8,17 +8,32 @@ namespace Assets.Scripts
         [SerializeField] private Transform rightPoint;
         [SerializeField] private Transform leftPoint;
         [SerializeField] private Transform player;
+        [SerializeField] private GameObject firstPose;
+        [SerializeField] private GameObject secondPose;
 
+        private bool isDead;
         public void SetPlayerPosition(bool isRight)
         {
+            if (isDead) return;
             if (isRight)
             {
                 player.position = rightPoint.position;
+                player.localScale = rightPoint.localScale;
             }
             else
             {
                 player.position = leftPoint.position;
+                player.localScale = leftPoint.localScale;
             }
+            StartCoroutine(SecondPosVisibility());
+        }
+        private IEnumerator SecondPosVisibility()
+        {
+            firstPose.SetActive(false);
+            secondPose.SetActive(true);
+            yield return new WaitForSeconds(0.2f);
+            firstPose.SetActive(true);
+            secondPose.SetActive(false);
         }
     }
 }
