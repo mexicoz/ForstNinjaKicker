@@ -1,4 +1,5 @@
-﻿using System.Collections;
+﻿using System;
+using System.Collections;
 using UnityEngine;
 
 namespace Assets.Scripts
@@ -10,8 +11,25 @@ namespace Assets.Scripts
         [SerializeField] private Transform player;
         [SerializeField] private GameObject firstPose;
         [SerializeField] private GameObject secondPose;
+        [SerializeField] private GameObject deadPose;
 
         private bool isDead;
+        private void OnEnable()
+        {
+            player.gameObject.GetComponent<HitTrigger>().OnDead += Dead;
+        }
+        private void OnDisable()
+        {
+            player.gameObject.GetComponent<HitTrigger>().OnDead -= Dead;
+        }
+
+        private void Dead()
+        {
+            firstPose.SetActive(false);
+            secondPose.SetActive(false);
+            deadPose.SetActive(true);
+        }
+
         public void SetPlayerPosition(bool isRight)
         {
             if (isDead) return;
