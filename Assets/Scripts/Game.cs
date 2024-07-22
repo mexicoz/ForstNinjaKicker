@@ -8,6 +8,8 @@ namespace Assets.Scripts
     {
         [SerializeField] private ClickHandler clickHandler;
         [SerializeField] private CharacterBehavior characterBehavior;
+        [SerializeField] private UIHandler uiHandler;
+
         public List<TrunkBehavior> spawnedTrunks = new List<TrunkBehavior>();
         public Action OnInstanceNextTrunk;
 
@@ -17,11 +19,14 @@ namespace Assets.Scripts
         {
             clickHandler.OnLeft += LeftBehavior;
             clickHandler.OnRight += RightBehavior;
+            characterBehavior.OnDead += DeadPlayer;
         }
+
         private void OnDisable()
         {
             clickHandler.OnLeft -= LeftBehavior;
             clickHandler.OnRight -= RightBehavior;
+            characterBehavior.OnDead -= DeadPlayer;
         }
         public void SubscribeTrunks()
         {
@@ -32,6 +37,10 @@ namespace Assets.Scripts
         {
             clickHandler.OnLeft -= spawnedTrunks[trunksItterator].LeftBehavior;
             clickHandler.OnRight -= spawnedTrunks[trunksItterator].RightBehavior;
+        }
+        private void DeadPlayer()
+        {
+            uiHandler.SetVisibilityDefeat(true);
         }
         public void IncreaseTrunksItterator()
         {

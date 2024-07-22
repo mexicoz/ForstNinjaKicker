@@ -25,16 +25,16 @@ namespace Assets.Scripts
             rb.AddForce(-transform.right * 5f, ForceMode2D.Impulse);
             rb.AddTorque(2, ForceMode2D.Impulse);
         }
-        public void SetNewPosition()
-        {
-            newPos = newPos = transform.position - offsetTarget;
-            isTranslate = true;
-        }
         public void LeftBehavior()
         {
             SetBool(true);
             rb.AddForce(transform.right * 5f, ForceMode2D.Impulse);
             rb.AddTorque(-2, ForceMode2D.Impulse);
+        }
+        public void SetNewPosition()
+        {
+            newPos = newPos = transform.position - offsetTarget;
+            isTranslate = true;
         }
         private void SetBool(bool value)
         {

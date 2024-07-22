@@ -20,6 +20,6 @@ namespace Assets.Scripts
             var index = Random.Range(0, branches.Count);
 
             branches[index].SetActive(true);
-        }
+        }       
     }
 }
