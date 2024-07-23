@@ -1,5 +1,6 @@
 using Assets.Scripts;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class Spawner : MonoBehaviour
@@ -11,9 +12,21 @@ public class Spawner : MonoBehaviour
     private const float offset = 1.558f;
 
     private Transform nextPos;
+    private void OnEnable()
+    {
+        game.OnRestartToSpawn += SetToSpawn;
+    }
+    private void OnDisable()
+    {
+        game.OnRestartToSpawn -= SetToSpawn;
+    }
     private void Start()
     {
-        nextPos = startPos;
+        SetToSpawn();
+    }
+    public void SetToSpawn()
+    {
+        nextPos.position = new Vector3(0, startPos.position.y, 0);
 
         InstantiateTrunks();
 
