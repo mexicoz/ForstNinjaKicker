@@ -8,8 +8,7 @@ namespace Assets.Scripts
         [SerializeField] private UIHandler uiHandler;
         [SerializeField] private CharacterBehavior characterBeh;
 
-        private const float StaminaSpeed = 0.0001f;
-
+        private const float seconds = 30;
         private void OnEnable()
         {
             uiHandler.OnStartTimer += StarStamina;
@@ -17,26 +16,23 @@ namespace Assets.Scripts
         private void OnDisable()
         {
             uiHandler.OnStartTimer -= StarStamina;
-        }
+        }      
+       
         public void StarStamina()
         {
             StartCoroutine(TimerProcess());
         }
         private IEnumerator TimerProcess()
         {
-            var isFullTime = false;
-            float value = 0;
-            while (!isFullTime)
+            float animationTime = 0f;
+            while (animationTime < seconds)
             {
+                animationTime += Time.deltaTime;
+                float lerpValue = animationTime / seconds;
+                uiHandler.ScoreSlider.value = Mathf.Lerp(0, 1, lerpValue);
                 yield return null;
-                value += StaminaSpeed;
-                uiHandler.SetSliderValue(value);
-                if (uiHandler.ScoreSlider.value == uiHandler.ScoreSlider.maxValue)
-                {
-                    isFullTime = true;
-                    characterBeh.Dead();
-                }
             }
-        }
+            characterBeh.Dead();
+        }          
     }
 }
