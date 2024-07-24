@@ -33,8 +33,18 @@ namespace Assets.Scripts
             secondPose.SetActive(false);
             deadPose.SetActive(true);
         }
+        public void InitPlayerPosition()
+        {
+            isDead = false;
+            firstPose.SetActive(true);
+            secondPose.SetActive(false);
+            deadPose.SetActive(false);
+        }
         public void SetPlayerPosition(bool isRight)
         {
+            var bc = player.gameObject.GetComponent<BoxCollider2D>();
+            bc.enabled = false;
+
             if (isDead) return;
             if (isRight)
             {
@@ -46,18 +56,16 @@ namespace Assets.Scripts
                 player.position = leftPoint.position;
                 player.localScale = leftPoint.localScale;
             }
-            StartCoroutine(SecondPosVisibility());
+            StartCoroutine(SecondPosVisibility(bc));
         }
-        private IEnumerator SecondPosVisibility()
-        {
-            var bc = player.gameObject.GetComponent<BoxCollider2D>();
-            bc.enabled = false;
+        private IEnumerator SecondPosVisibility(BoxCollider2D collider)
+        {            
             firstPose.SetActive(false);
             secondPose.SetActive(true);
             yield return new WaitForSeconds(0.2f);
             firstPose.SetActive(true);
             secondPose.SetActive(false);
-            bc.enabled = true;
+            collider.enabled = true;
         }
     }
 }

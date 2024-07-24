@@ -1293,6 +1293,7 @@ MonoBehaviour:
   playPanel: {fileID: 1906676057}
   restartButton: {fileID: 294909791}
   playButton: {fileID: 101296150}
+  startData: {fileID: 11400000, guid: 4ec41538155f91c4195004b5391b3777, type: 2}
 --- !u!4 &660029918
 Transform:
   m_ObjectHideFlags: 0

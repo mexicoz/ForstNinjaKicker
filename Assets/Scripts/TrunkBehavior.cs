@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System.Collections;
+using UnityEngine;
 
 namespace Assets.Scripts
 {
@@ -9,7 +10,7 @@ namespace Assets.Scripts
         private bool isTranslate;
         public bool isForced;
         private Vector3 newPos;
-        private const float speedOffset = 5;
+        private const float speedOffset = 10;
         private void Start()
         {
             rb = GetComponent<Rigidbody2D>();
@@ -47,6 +48,16 @@ namespace Assets.Scripts
             {
                 isTranslate = false;
             }
+        }
+        public void DestroyTrunk()
+        {
+            if (!isForced) return;
+            StartCoroutine(DestroyProcess());
+        }
+        private IEnumerator DestroyProcess()
+        {
+            yield return new WaitForSeconds(2);
+            Destroy(gameObject);
         }
     }
 }

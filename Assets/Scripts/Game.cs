@@ -21,7 +21,6 @@ namespace Assets.Scripts
             clickHandler.OnLeft += LeftBehavior;
             clickHandler.OnRight += RightBehavior;
             characterBehavior.OnDead += DeadPlayer;
-            uiHandler.OnRestart += ClearAll;
         }
 
         private void OnDisable()
@@ -29,18 +28,7 @@ namespace Assets.Scripts
             clickHandler.OnLeft -= LeftBehavior;
             clickHandler.OnRight -= RightBehavior;
             characterBehavior.OnDead -= DeadPlayer;
-            uiHandler.OnRestart -= ClearAll;
-        }
-        public void ClearAll()
-        {
-            foreach (var item in spawnedTrunks)
-            {
-                Destroy(item.gameObject);
-            }
-            trunksItterator = 0;
-            spawnedTrunks.Clear();
-            OnRestartToSpawn?.Invoke();
-        }
+        }       
         public void SubscribeTrunks()
         {
             clickHandler.OnLeft += spawnedTrunks[trunksItterator].LeftBehavior;
@@ -55,10 +43,14 @@ namespace Assets.Scripts
         {
             uiHandler.SetVisibilityDefeat(true);
         }
+        public void RestartPlayer()
+        {
+            characterBehavior.InitPlayerPosition();
+        }
         public void IncreaseTrunksItterator()
         {
             spawnedTrunks[trunksItterator].isForced = true;
-            OffsetTrunks();
+            OffsetTrunks();            
             UnsubsribeTrunks();
             trunksItterator++;
             SubscribeTrunks();

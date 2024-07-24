@@ -1,6 +1,5 @@
 using Assets.Scripts;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class Spawner : MonoBehaviour
@@ -11,14 +10,11 @@ public class Spawner : MonoBehaviour
 
     private const float offset = 1.558f;
 
-    private Transform nextPos;
-    private void OnEnable()
-    {
-        game.OnRestartToSpawn += SetToSpawn;
-    }
+    private float nextPosY;
+   
     private void OnDisable()
     {
-        game.OnRestartToSpawn -= SetToSpawn;
+        game.OnInstanceNextTrunk -= InstantiateOneTrunk;
     }
     private void Start()
     {
@@ -26,26 +22,25 @@ public class Spawner : MonoBehaviour
     }
     public void SetToSpawn()
     {
-        nextPos.position = new Vector3(0, startPos.position.y, 0);
-
+        nextPosY = startPos.position.y;
         InstantiateTrunks();
-
+        game.RestartPlayer();
         game.OnInstanceNextTrunk += InstantiateOneTrunk;
-    }
+    }    
     private void InstantiateTrunks()
     {
         foreach (var trunk in trunks)
         {
-            var instance = Instantiate(trunk, nextPos.position, Quaternion.identity);
-            nextPos.position += new Vector3(0, offset, 0);
+            var instance = Instantiate(trunk, new Vector3(0, nextPosY, 0), Quaternion.identity);
+            nextPosY += offset;
             game.spawnedTrunks.Add(instance.GetComponent<TrunkBehavior>());
         }
         game.SubscribeTrunks();
-        nextPos.position -= new Vector3(0, offset, 0);
+        nextPosY -= offset;
     }  
     public void InstantiateOneTrunk()
     {
-        var instance = Instantiate(trunks[Random.Range(0, trunks.Count)], nextPos.position, Quaternion.identity);
+        var instance = Instantiate(trunks[Random.Range(0, trunks.Count)], new Vector3(0, nextPosY, 0), Quaternion.identity);
         game.spawnedTrunks.Add(instance.GetComponent<TrunkBehavior>());
         game.SubscribeTrunks();
     }

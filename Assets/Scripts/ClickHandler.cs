@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -20,11 +21,19 @@ namespace Assets.Scripts
         private void LeftBehavior()
         {
             OnLeft?.Invoke();
+            StartCoroutine(InteractProcess(leftButton));
         }
 
         private void RightBehavior()
         {
             OnRight?.Invoke();
+            StartCoroutine(InteractProcess(rightButton));
+        }
+        private IEnumerator InteractProcess(Button button)
+        {
+            button.interactable = false;
+            yield return new WaitForSeconds(0.3f);
+            button.interactable = true;
         }
     }
 }
