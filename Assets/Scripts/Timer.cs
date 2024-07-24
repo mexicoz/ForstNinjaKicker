@@ -16,8 +16,7 @@ namespace Assets.Scripts
         private void OnDisable()
         {
             uiHandler.OnStartTimer -= StarStamina;
-        }      
-       
+        }   
         public void StarStamina()
         {
             StartCoroutine(TimerProcess());

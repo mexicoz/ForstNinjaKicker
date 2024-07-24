@@ -39,6 +39,7 @@ public class UIHandler : MonoBehaviour
         if (StartData.Instance.isStart)
         {
             SetVisiblityPlay(false);
+            OnStartTimer?.Invoke();
         }
     }
     private void Play()
