@@ -25,7 +25,7 @@ namespace Assets.Scripts
         //{
         //    player.gameObject.GetComponent<HitTrigger>().OnDead -= Dead;
         //}
-        private void Dead()
+        public void Dead()
         {
             OnDead?.Invoke();
             isDead = true;

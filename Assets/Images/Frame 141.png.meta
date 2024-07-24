@@ -149,12 +149,12 @@ TextureImporter:
       name: Frame 141_0
       rect:
         serializedVersion: 2
-        x: 0
+        x: 14
         y: 0
-        width: 101
+        width: 74
         height: 23
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -169,14 +169,15 @@ TextureImporter:
     outline: []
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 8da40833b8cca3f46b0374ae23ae5353
     internalID: 0
     vertices: []
     indices: 
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Frame 141_0: 3369318730763996388
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

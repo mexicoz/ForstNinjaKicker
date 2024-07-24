@@ -2,9 +2,20 @@
 
 namespace Assets.Scripts
 {
-    [CreateAssetMenu(fileName = "Start data", order = 51)]
-    public class StartData : ScriptableObject
+    public class StartData : MonoBehaviour
     {        
+        public static StartData Instance;
+        private void Awake()
+        {
+            if (Instance == null)
+            {
+                Instance = this;
+                DontDestroyOnLoad(this.gameObject);
+                return;
+            }
+            Destroy(this.gameObject);
+        }
+
         public bool isStart;
     }
 }

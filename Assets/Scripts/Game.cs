@@ -41,14 +41,15 @@ namespace Assets.Scripts
         }
         private void DeadPlayer()
         {
-            uiHandler.SetVisibilityDefeat(true);
+            uiHandler.SetVisibilityDefeat();
         }
         public void RestartPlayer()
         {
             characterBehavior.InitPlayerPosition();
         }
-        public void IncreaseTrunksItterator()
+        public void TrunkBehavior()
         {
+            uiHandler.Counter.SetScore(1);
             spawnedTrunks[trunksItterator].isForced = true;
             OffsetTrunks();            
             UnsubsribeTrunks();
@@ -59,12 +60,12 @@ namespace Assets.Scripts
         private void RightBehavior()
         {
             characterBehavior.SetPlayerPosition(true);
-            IncreaseTrunksItterator();
+            TrunkBehavior();
         }
         private void LeftBehavior()
         {
             characterBehavior.SetPlayerPosition(false);
-            IncreaseTrunksItterator();
+            TrunkBehavior();
         }
         public void OffsetTrunks()
         {
