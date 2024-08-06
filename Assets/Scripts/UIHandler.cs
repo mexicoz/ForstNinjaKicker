@@ -16,6 +16,7 @@ public class UIHandler : MonoBehaviour
     [SerializeField] private TMP_Text scoreTextMenu;
     [SerializeField] private Slider scoreSlider;
     [SerializeField] private Counter counter;
+    [SerializeField] private Ads ads;
 
     public Counter Counter {  get { return counter; } }
     public Slider ScoreSlider { get { return scoreSlider; } }
@@ -51,6 +52,7 @@ public class UIHandler : MonoBehaviour
     }
     private void Restart()
     {
+        ads.ShowAd();
         SceneManager.LoadScene("Game");
     }
     public void SetVisibilityDefeat()
