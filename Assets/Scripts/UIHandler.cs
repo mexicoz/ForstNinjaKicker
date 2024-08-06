@@ -30,10 +30,16 @@ public class UIHandler : MonoBehaviour
         playButton.onClick.AddListener(Play);
         restartButton.onClick.AddListener(Restart);
         counter.OnSetScore += SetScoreGame;
+        ads.OnAdComplete += RestartGameProcess;
+        ads.OnAdLoadFail += RestartGameProcess;
     }
+
+
     private void OnDisable()
     {
         counter.OnSetScore -= SetScoreGame;
+        ads.OnAdComplete -= RestartGameProcess;
+        ads.OnAdLoadFail -= RestartGameProcess;
     }
     private void Start()
     {
@@ -52,7 +58,12 @@ public class UIHandler : MonoBehaviour
     }
     private void Restart()
     {
-        ads.ShowAd();
+        ads.ShowAd();        
+        
+        ads.LoadAd();
+    }
+    private void RestartGameProcess()
+    {
         SceneManager.LoadScene("Game");
     }
     public void SetVisibilityDefeat()
