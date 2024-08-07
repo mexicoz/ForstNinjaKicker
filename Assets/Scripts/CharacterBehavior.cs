@@ -21,17 +21,15 @@ namespace Assets.Scripts
         {
             player.gameObject.GetComponent<HitTrigger>().OnDead += Dead;
         }
-        //private void OnDisable()
-        //{
-        //    player.gameObject.GetComponent<HitTrigger>().OnDead -= Dead;
-        //}
         public void Dead()
         {
+            SoundHandler.Instance.PlayDead();
             OnDead?.Invoke();
             isDead = true;
             firstPose.SetActive(false);
             secondPose.SetActive(false);
             deadPose.SetActive(true);
+            player.gameObject.GetComponent<HitTrigger>().OnDead -= Dead;
         }
         public void InitPlayerPosition()
         {

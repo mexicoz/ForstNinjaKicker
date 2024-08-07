@@ -50,13 +50,15 @@ public class UIHandler : MonoBehaviour
         }
     }
     private void Play()
-    {        
+    {
+        SoundHandler.Instance.PlayClick();
         SetVisiblityPlay(false);
         SetVisibilityScore(true);
         StartData.Instance.isStart = true;
     }
     private void Restart()
     {
+        SoundHandler.Instance.PlayClick();
         ads.ShowAd();        
         
         ads.LoadAd();

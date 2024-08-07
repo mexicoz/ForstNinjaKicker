@@ -26,15 +26,20 @@ namespace Assets.Scripts
         public void SetCharacterBeh(CharacterBehavior characterBehavior)
         {
             CharacterBeh = characterBehavior;
+            CharacterBeh.OnDead += StopTimer;
         }
         private void OnDisable()
         {
             ClickHandler.OnLeft -= StarStamina;
             ClickHandler.OnRight -= StarStamina;
         }   
-        public void StarStamina()
+        private void StopTimer()
         {
             StopAllCoroutines();
+        }
+        public void StarStamina()
+        {
+            StopTimer();
             StartCoroutine(TimerProcess());
         }
         private IEnumerator TimerProcess()

@@ -20,12 +20,14 @@ namespace Assets.Scripts
 
         private void LeftBehavior()
         {
+            SoundHandler.Instance.PlayKick();
             OnLeft?.Invoke();
             StartCoroutine(InteractProcess(leftButton));
         }
 
         private void RightBehavior()
         {
+            SoundHandler.Instance.PlayKick();
             OnRight?.Invoke();
             StartCoroutine(InteractProcess(rightButton));
         }
