@@ -6,15 +6,19 @@ public class Spawner : MonoBehaviour
 {
     [SerializeField] private List<GameObject> trunks = new List<GameObject>();
     [SerializeField] private Transform startPos;
-    [SerializeField] private Game game;
+    public Game Game {  get; private set; }
 
     private const float offset = 1.558f;
 
     private float nextPosY;
    
+    public void SetGame(Game game)
+    {
+        Game = game;
+    }
     private void OnDisable()
     {
-        game.OnInstanceNextTrunk -= InstantiateOneTrunk;
+        Game.OnInstanceNextTrunk -= InstantiateOneTrunk;
     }
     private void Start()
     {
@@ -24,8 +28,8 @@ public class Spawner : MonoBehaviour
     {
         nextPosY = startPos.position.y;
         InstantiateTrunks();
-        game.RestartPlayer();
-        game.OnInstanceNextTrunk += InstantiateOneTrunk;
+        Game.RestartPlayer();
+        Game.OnInstanceNextTrunk += InstantiateOneTrunk;
     }    
     private void InstantiateTrunks()
     {
@@ -33,15 +37,15 @@ public class Spawner : MonoBehaviour
         {
             var instance = Instantiate(trunk, new Vector3(0, nextPosY, 0), Quaternion.identity);
             nextPosY += offset;
-            game.spawnedTrunks.Add(instance.GetComponent<TrunkBehavior>());
+            Game.spawnedTrunks.Add(instance.GetComponent<TrunkBehavior>());
         }
-        game.SubscribeTrunks();
+        Game.SubscribeTrunks();
         nextPosY -= offset;
     }  
     public void InstantiateOneTrunk()
     {
         var instance = Instantiate(trunks[Random.Range(0, trunks.Count)], new Vector3(0, nextPosY, 0), Quaternion.identity);
-        game.spawnedTrunks.Add(instance.GetComponent<TrunkBehavior>());
-        game.SubscribeTrunks();
+        Game.spawnedTrunks.Add(instance.GetComponent<TrunkBehavior>());
+        Game.SubscribeTrunks();
     }
 }

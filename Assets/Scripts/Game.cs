@@ -6,9 +6,9 @@ namespace Assets.Scripts
 {
     public class Game : MonoBehaviour
     {
-        [SerializeField] private ClickHandler clickHandler;
-        [SerializeField] private CharacterBehavior characterBehavior;
-        [SerializeField] private UIHandler uiHandler;
+        public ClickHandler ClickHandler { get; private set; }
+        public CharacterBehavior CharacterBehavior { get; private set; }
+        public UIHandler UiHandler { get; private set; }
 
         public List<TrunkBehavior> spawnedTrunks = new List<TrunkBehavior>();
         public Action OnInstanceNextTrunk;
@@ -16,40 +16,48 @@ namespace Assets.Scripts
 
         private int trunksItterator;
 
-        private void OnEnable()
+        public void SetClickHandler(ClickHandler clickHandler)
         {
-            clickHandler.OnLeft += LeftBehavior;
-            clickHandler.OnRight += RightBehavior;
-            characterBehavior.OnDead += DeadPlayer;
+            ClickHandler = clickHandler;
+            ClickHandler.OnLeft += LeftBehavior;
+            ClickHandler.OnRight += RightBehavior;
         }
-
+        public void SetCharacterBehavior(CharacterBehavior characterBehavior)
+        {
+            CharacterBehavior = characterBehavior;
+            CharacterBehavior.OnDead += DeadPlayer;
+        }
+        public void SetUiHandler(UIHandler uiHandler)
+        {
+            UiHandler = uiHandler;
+        }
         private void OnDisable()
         {
-            clickHandler.OnLeft -= LeftBehavior;
-            clickHandler.OnRight -= RightBehavior;
-            characterBehavior.OnDead -= DeadPlayer;
+            ClickHandler.OnLeft -= LeftBehavior;
+            ClickHandler.OnRight -= RightBehavior;
+            CharacterBehavior.OnDead -= DeadPlayer;
         }       
         public void SubscribeTrunks()
         {
-            clickHandler.OnLeft += spawnedTrunks[trunksItterator].LeftBehavior;
-            clickHandler.OnRight += spawnedTrunks[trunksItterator].RightBehavior;
+            ClickHandler.OnLeft += spawnedTrunks[trunksItterator].LeftBehavior;
+            ClickHandler.OnRight += spawnedTrunks[trunksItterator].RightBehavior;
         } 
         private void UnsubsribeTrunks()
         {
-            clickHandler.OnLeft -= spawnedTrunks[trunksItterator].LeftBehavior;
-            clickHandler.OnRight -= spawnedTrunks[trunksItterator].RightBehavior;
+            ClickHandler.OnLeft -= spawnedTrunks[trunksItterator].LeftBehavior;
+            ClickHandler.OnRight -= spawnedTrunks[trunksItterator].RightBehavior;
         }
         private void DeadPlayer()
         {
-            uiHandler.SetVisibilityDefeat();
+            UiHandler.SetVisibilityDefeat();
         }
         public void RestartPlayer()
         {
-            characterBehavior.InitPlayerPosition();
+            CharacterBehavior.InitPlayerPosition();
         }
         public void TrunkBehavior()
         {
-            uiHandler.Counter.SetScore(1);
+            UiHandler.Counter.SetScore(1);
             spawnedTrunks[trunksItterator].isForced = true;
             OffsetTrunks();            
             UnsubsribeTrunks();
@@ -59,12 +67,12 @@ namespace Assets.Scripts
         } 
         private void RightBehavior()
         {
-            characterBehavior.SetPlayerPosition(true);
+            CharacterBehavior.SetPlayerPosition(true);
             TrunkBehavior();
         }
         private void LeftBehavior()
         {
-            characterBehavior.SetPlayerPosition(false);
+            CharacterBehavior.SetPlayerPosition(false);
             TrunkBehavior();
         }
         public void OffsetTrunks()

@@ -5,22 +5,32 @@ namespace Assets.Scripts
 {
     public class Timer : MonoBehaviour
     {
-        [SerializeField] private UIHandler uiHandler;
-        [SerializeField] private ClickHandler clickHandler;
-        [SerializeField] private CharacterBehavior characterBeh;
+        public UIHandler UiHandler {  get; private set; }
+        public ClickHandler ClickHandler { get; private set; }
+        public CharacterBehavior CharacterBeh { get; private set; }
 
         private const float seconds = 3;
         private const float increace = 0.1f;
         private float CurrentTime;
-        private void OnEnable()
+
+        public void SetUiHandler(UIHandler handler)
         {
-            clickHandler.OnLeft += StarStamina; 
-            clickHandler.OnRight += StarStamina;
+            UiHandler = handler;
+        }
+        public void SetClickHandler(ClickHandler handler)
+        {
+            ClickHandler = handler;
+            ClickHandler.OnLeft += StarStamina;
+            ClickHandler.OnRight += StarStamina;
+        }
+        public void SetCharacterBeh(CharacterBehavior characterBehavior)
+        {
+            CharacterBeh = characterBehavior;
         }
         private void OnDisable()
         {
-            clickHandler.OnLeft -= StarStamina;
-            clickHandler.OnRight -= StarStamina;
+            ClickHandler.OnLeft -= StarStamina;
+            ClickHandler.OnRight -= StarStamina;
         }   
         public void StarStamina()
         {
@@ -29,16 +39,16 @@ namespace Assets.Scripts
         }
         private IEnumerator TimerProcess()
         {
-            var StartTime = uiHandler.ScoreSlider.value;
+            var StartTime = UiHandler.ScoreSlider.value;
             CurrentTime = StartTime + increace;
             while (StartTime < seconds)
             {
                 StartTime += Time.deltaTime;
                 float lerpValue = StartTime / seconds;
-                uiHandler.ScoreSlider.value = Mathf.Lerp(CurrentTime, 0, lerpValue);
+                UiHandler.ScoreSlider.value = Mathf.Lerp(CurrentTime, 0, lerpValue);
                 yield return null;
             }
-            characterBeh.Dead();
+            CharacterBeh.Dead();
         }          
     }
 }

@@ -1,5 +1,4 @@
 using Assets.Scripts;
-using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -15,28 +14,31 @@ public class UIHandler : MonoBehaviour
     [SerializeField] private TMP_Text scoreTextGame;
     [SerializeField] private TMP_Text scoreTextMenu;
     [SerializeField] private Slider scoreSlider;
-    [SerializeField] private Counter counter;
-    [SerializeField] private Ads ads;
-
-    public Counter Counter {  get { return counter; } }
-    public Slider ScoreSlider { get { return scoreSlider; } }
-    
-
-    private int score;
+    public Counter Counter {  get; private set; }
+    public Ads ads { get; private set; }    
+    public Slider ScoreSlider { get { return scoreSlider; } }    
+    public void SetCounter(Counter counter)
+    {
+        Counter = counter;
+        Counter.OnSetScore += SetScoreGame;
+    }
+    public void SetAds(Ads ads)
+    {
+        this.ads = ads;
+        ads.OnAdComplete += RestartGameProcess;
+        ads.OnAdLoadFail += RestartGameProcess;
+    }
 
     private void OnEnable()
     {
         playButton.onClick.AddListener(Play);
         restartButton.onClick.AddListener(Restart);
-        counter.OnSetScore += SetScoreGame;
-        ads.OnAdComplete += RestartGameProcess;
-        ads.OnAdLoadFail += RestartGameProcess;
     }
 
 
     private void OnDisable()
     {
-        counter.OnSetScore -= SetScoreGame;
+        Counter.OnSetScore -= SetScoreGame;
         ads.OnAdComplete -= RestartGameProcess;
         ads.OnAdLoadFail -= RestartGameProcess;
     }
@@ -67,7 +69,7 @@ public class UIHandler : MonoBehaviour
     {
         defeatPanel.SetActive(true);
         SetVisibilityScore(false);
-        SetScoreMenu(counter.Score);
+        SetScoreMenu(Counter.Score);
     }
     public void SetVisiblityPlay(bool value)
     {
