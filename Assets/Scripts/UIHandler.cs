@@ -20,8 +20,7 @@ public class UIHandler : MonoBehaviour
 
     public Counter Counter {  get { return counter; } }
     public Slider ScoreSlider { get { return scoreSlider; } }
-
-    public Action OnStartTimer;
+    
 
     private int score;
 
@@ -45,8 +44,7 @@ public class UIHandler : MonoBehaviour
     {
         if (StartData.Instance.isStart)
         {
-            SetVisiblityPlay(false);
-            OnStartTimer?.Invoke();
+            SetVisiblityPlay(false);            
         }
     }
     private void Play()
@@ -54,7 +52,6 @@ public class UIHandler : MonoBehaviour
         SetVisiblityPlay(false);
         SetVisibilityScore(true);
         StartData.Instance.isStart = true;
-        OnStartTimer?.Invoke();
     }
     private void Restart()
     {
@@ -82,9 +79,8 @@ public class UIHandler : MonoBehaviour
         hudPanel.SetActive(value);
     }
     public void SetScoreGame(int value)
-    {
-        score += value;
-        scoreTextGame.text = score.ToString();
+    {        
+        scoreTextGame.text = value.ToString();
     }
     public void SetScoreMenu(int value)
     {

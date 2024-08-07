@@ -6,29 +6,36 @@ namespace Assets.Scripts
     public class Timer : MonoBehaviour
     {
         [SerializeField] private UIHandler uiHandler;
+        [SerializeField] private ClickHandler clickHandler;
         [SerializeField] private CharacterBehavior characterBeh;
 
-        private const float seconds = 30;
+        private const float seconds = 3;
+        private const float increace = 0.1f;
+        private float CurrentTime;
         private void OnEnable()
         {
-            uiHandler.OnStartTimer += StarStamina;
+            clickHandler.OnLeft += StarStamina; 
+            clickHandler.OnRight += StarStamina;
         }
         private void OnDisable()
         {
-            uiHandler.OnStartTimer -= StarStamina;
+            clickHandler.OnLeft -= StarStamina;
+            clickHandler.OnRight -= StarStamina;
         }   
         public void StarStamina()
         {
+            StopAllCoroutines();
             StartCoroutine(TimerProcess());
         }
         private IEnumerator TimerProcess()
         {
-            float animationTime = 0f;
-            while (animationTime < seconds)
+            var StartTime = uiHandler.ScoreSlider.value;
+            CurrentTime = StartTime + increace;
+            while (StartTime < seconds)
             {
-                animationTime += Time.deltaTime;
-                float lerpValue = animationTime / seconds;
-                uiHandler.ScoreSlider.value = Mathf.Lerp(0, 1, lerpValue);
+                StartTime += Time.deltaTime;
+                float lerpValue = StartTime / seconds;
+                uiHandler.ScoreSlider.value = Mathf.Lerp(CurrentTime, 0, lerpValue);
                 yield return null;
             }
             characterBeh.Dead();

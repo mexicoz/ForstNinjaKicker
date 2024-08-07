@@ -32,7 +32,7 @@ namespace Assets.Scripts
         private IEnumerator InteractProcess(Button button)
         {
             button.interactable = false;
-            yield return new WaitForSeconds(0.3f);
+            yield return new WaitForSeconds(0.2f);
             button.interactable = true;
         }
     }
